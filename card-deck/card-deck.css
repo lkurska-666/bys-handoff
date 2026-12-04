@@ -1,0 +1,63 @@
+/* Card deck «Fan» entrance — S4 "Shopify needs an active plan" illustration.
+   Figma: Funnel branch UxEnUwj9177edLmGTJDUY2, set «Same-tab return · S4 Not paid» (11661:1715), layer «Card deck».
+
+   Sequence (plays once, when S4 opens):
+     0–120 ms   wait
+     120–320    the stack appears as ONE piece: opacity 0→1, scale .95→1 (on the container, not per card —
+                semi-transparent cards would show through each other)
+     320–420    hold, so the eye reads "a stack"
+     420–870    cards fan out to their places; outer cards start 40 ms after the inner ones
+   Only transform + opacity are animated. */
+
+.deck {
+  --deck-max-h: 300px;              /* desktop 300 · tablet 180 · mobile 150 · short phones 120 */
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--deck-max-h) * 1400 / 996);
+  aspect-ratio: 1400 / 996;         /* positions below are % of this 1400×996 composition */
+}
+.deck-card {
+  position: absolute;
+  width: 27.12%;
+  height: auto;
+  /* 1px outline Opacity/Black 5% along the card's shape + effect «shadow S» (0 8 16 / 8% black) */
+  filter: url(#card-edge) drop-shadow(0 8px 16px rgba(0, 0, 0, .08));
+}
+/* left card on top */
+.deck-card:nth-child(1) { left: 2.92%;  top: 32.23%; z-index: 4; --i: 0; }
+.deck-card:nth-child(2) { left: 25.23%; top: 22.87%; z-index: 3; --i: 1; }
+.deck-card:nth-child(3) { left: 47.67%; top: 13.53%; z-index: 2; --i: 2; }
+.deck-card:nth-child(4) { left: 70.06%; top: 4.20%;  z-index: 1; --i: 3; }
+
+/* ---- entrance: add .deck--in (and .deck--wait until images are decoded, see card-deck.js) ---- */
+.deck--in { animation: deck-stack-in .2s cubic-bezier(.23, 1, .32, 1) 120ms both; }
+@keyframes deck-stack-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+/* In the stack each card is shifted to the centre; 10% of the step stays (~9px) so the edges peek out.
+   Step between cards, in the card's own size: 82.27% of its width, −14.79% of its height. */
+.deck--in .deck-card {
+  will-change: transform;
+  --stack: translate(calc((1.5 - var(--i)) * 82.27% * .9), calc((1.5 - var(--i)) * -14.79% * .9));
+}
+.deck--in .deck-card:nth-child(2), .deck--in .deck-card:nth-child(3) { animation: deck-fan-in  .75s 120ms both; }
+.deck--in .deck-card:nth-child(1), .deck--in .deck-card:nth-child(4) { animation: deck-fan-out .79s 120ms both; }
+/* 750 ms: 0–300 stack (appear + hold), 300–750 fan */
+@keyframes deck-fan-in {
+  0%, 40% { transform: var(--stack); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  100% { transform: translate(0, 0); }
+}
+/* 790 ms: 0–340 stack, 340–790 fan (outer cards 40 ms later) */
+@keyframes deck-fan-out {
+  0%, 43.04% { transform: var(--stack); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  100% { transform: translate(0, 0); }
+}
+
+/* hold on the first frame until all 4 images are decoded, otherwise cards pop in mid-motion */
+.deck--wait, .deck--wait .deck-card { animation-play-state: paused !important; }
+
+/* reduced motion: no movement, a soft fade in place */
+@media (prefers-reduced-motion: reduce) {
+  .deck--in { animation: deck-fade .2s ease 120ms both; }
+  .deck--in .deck-card:nth-child(n) { animation: none; }
+}
+@keyframes deck-fade { from { opacity: 0; } to { opacity: 1; } }

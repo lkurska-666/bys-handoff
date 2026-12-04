@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations · same-tab checkout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+<link rel="stylesheet" href="card-deck/card-deck.css">
+<link rel="stylesheet" href="plan-check/plan-check.css">
+<style>
+  /* demo page only — not part of the handoff */
+  body { margin: 0; padding: 40px 16px; background: #f9fafb; font-family: Poppins, sans-serif; color: #000; }
+  .demo { max-width: 920px; margin: 0 auto 40px; background: #fff; border-radius: 20px; padding: 40px;
+          box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .demo h1 { margin: 0; font-size: 14px; font-weight: 600; color: #595959; align-self: flex-start; }
+  .plate { width: 100%; max-width: 452px; padding: 40px 0; border-radius: 16px; background: #f2f3f5;
+           display: flex; justify-content: center; }
+  .pc-title { margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; }
+  .pc-body { margin: 0; font-size: 16px; line-height: 28px; color: #424242; }
+  button { font: 600 14px/24px Poppins, sans-serif; padding: 8px 16px; border-radius: 8px; border: 0;
+           background: #000; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <section class="demo">
+    <h1>Card deck «Fan» — S4 illustration</h1>
+    <div class="plate" id="deck-host"></div>
+    <button id="replay-deck">Replay</button>
+  </section>
+
+  <section class="demo">
+    <h1>Plan check — spinner → Plan activated + dots</h1>
+    <div id="pc-host"></div>
+    <button id="toggle-pc">Plan activated</button>
+  </section>
+
+<script type="module">
+  import { deckMarkup, playDeck, CARD_EDGE_FILTER } from "./card-deck/card-deck.js";
+  import { planCheckMarkup, markDone, markChecking } from "./plan-check/plan-check.js";
+
+  document.body.insertAdjacentHTML("beforeend", CARD_EDGE_FILTER);
+
+  const host = document.getElementById("deck-host");
+  host.innerHTML = deckMarkup([1, 2, 3, 4].map((n) => `card-deck/cards/card-${n}.png`));
+  const deck = host.querySelector(".deck");
+  playDeck(deck);
+  document.getElementById("replay-deck").onclick = () => playDeck(deck);
+
+  document.getElementById("pc-host").innerHTML = planCheckMarkup();
+  const pc = document.querySelector(".pc");
+  const btn = document.getElementById("toggle-pc");
+  btn.onclick = () => {
+    if (pc.classList.contains("is-done")) { markChecking(pc); btn.textContent = "Plan activated"; }
+    else { markDone(pc); btn.textContent = "Back to checking"; }
+  };
+</script>
+</body>
+</html>

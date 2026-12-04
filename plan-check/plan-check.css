@@ -1,0 +1,81 @@
+/* Plan-check mark: spinner → "Plan activated" check with a burst of 8 dots.
+   Figma: Funnel branch UxEnUwj9177edLmGTJDUY2, set «Same-tab return · Loader» (11661:1714), layers «Spinner» / «Done mark».
+
+   Checking:  80px ring, 4px track Colors/Gray/200, teal-60 arc, rotates 0.9 s linear; BiStore 28px Onyx/300 in the centre.
+   Done (add .is-done to .pc, do not re-render):
+     0–350 ms   ring fills with teal-60 (background + border colour, ease-out)
+     0–200      store icon fades/scales out to .6
+     150–550    check pops in: scale .3→1 with a slight overshoot, opacity 0→1 in 200 ms
+     250–950    8 dots fly from the centre 0→64px and fade out (ease-out), every 45°;
+                odd = Vivid Pink/900 8px, even = teal-60 6px
+   Title/status texts of both phases share one grid cell, so the height never changes:
+     old text fades up 6px out (250 ms), new text fades in from 6px below (250 ms, 100 ms delay). */
+
+.pc {
+  --teal-60: #009a7b;          /* teal/teal-60 */
+  --gray-200: #e6e7eb;         /* Colors/Gray/200 */
+  --onyx-300: #979797;         /* Colors/Onyx/300 */
+  --white: #ffffff;            /* Colors/Slate/0 */
+  --pink-900: #fe0161;         /* Colors/Vivid Pink/900 */
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+
+/* ---- the mark ---- */
+.pc-mark { position: relative; width: 80px; height: 80px; flex: none; }
+.pc-ring {
+  position: absolute; inset: 0; border-radius: 999px;
+  border: 4px solid var(--gray-200); border-top-color: var(--teal-60);
+  animation: pc-spin .9s linear infinite;
+  transition: background-color .35s ease-out, border-color .35s ease-out;
+}
+@keyframes pc-spin { to { transform: rotate(360deg); } }
+.pc-icon { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .2s, transform .2s; }
+.pc-icon svg { width: 28px; height: 28px; }
+.pc-icon--wait { color: var(--onyx-300); }
+.pc-icon--ok { color: var(--white); opacity: 0; transform: scale(.3); }
+.pc-icon--ok svg { width: 48px; height: 48px; }
+
+.pc.is-done .pc-ring { animation: none; background-color: var(--teal-60); border-color: var(--teal-60); }
+.pc.is-done .pc-icon--wait { opacity: 0; transform: scale(.6); }
+.pc.is-done .pc-icon--ok {
+  opacity: 1; transform: scale(1);
+  transition: opacity .2s .15s, transform .4s .15s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---- the 8 dots ---- */
+.pc-burst { position: absolute; inset: 0; pointer-events: none; }
+.pc-burst i {
+  position: absolute; left: 50%; top: 50%;
+  width: 8px; height: 8px; margin: -4px; border-radius: 999px;
+  background: var(--pink-900); opacity: 0;
+}
+.pc-burst i:nth-child(even) { background: var(--teal-60); width: 6px; height: 6px; margin: -3px; }
+.pc-burst i:nth-child(1) { --a: 0deg; }   .pc-burst i:nth-child(2) { --a: 45deg; }
+.pc-burst i:nth-child(3) { --a: 90deg; }  .pc-burst i:nth-child(4) { --a: 135deg; }
+.pc-burst i:nth-child(5) { --a: 180deg; } .pc-burst i:nth-child(6) { --a: 225deg; }
+.pc-burst i:nth-child(7) { --a: 270deg; } .pc-burst i:nth-child(8) { --a: 315deg; }
+.pc.is-done .pc-burst i { animation: pc-burst .7s .25s ease-out forwards; }
+@keyframes pc-burst {
+  0%   { opacity: 1; transform: rotate(var(--a)) translateY(0); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-64px); }
+}
+
+/* ---- texts: both phases in one cell ---- */
+.pc-text { display: grid; text-align: center; }
+.pc-swap {
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s .25s;
+}
+.pc-swap--ok { opacity: 0; transform: translateY(6px); visibility: hidden; }
+.pc.is-done .pc-swap--wait { opacity: 0; transform: translateY(-6px); visibility: hidden; }
+.pc.is-done .pc-swap--ok {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity .25s .1s ease, transform .25s .1s ease, visibility 0s;
+}
+
+/* reduced motion: no spin, no burst, instant swaps */
+@media (prefers-reduced-motion: reduce) {
+  .pc-ring { animation: none; }
+  .pc-icon, .pc-swap, .pc-ring { transition: none !important; }
+  .pc-burst { display: none; }
+}
