@@ -7,4 +7,4 @@ One folder per task; each folder has its own README.
 
 | Folder | What |
 |---|---|
-| [`same-tab-checkout/`](same-tab-checkout/) | Same-tab checkout A/B: card deck «Fan» and plan check with dots (CSS/JS + videos) |
+| [**AD-9126: Design_same-tab-checkout**](AD-9126_Design_same-tab-checkout/) | Same-tab checkout A/B: card deck «Fan» and plan check with dots (CSS/JS + videos) |

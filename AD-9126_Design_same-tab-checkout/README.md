@@ -1,4 +1,6 @@
-# Animations handoff — same-tab checkout A/B
+# AD-9126: Design_same-tab-checkout
+
+Animations handoff — same-tab checkout A/B.
 
 Two drop-in animations from the prototype. Plain CSS + a few lines of JS, no libraries.
 **Videos** are in `videos/`.
