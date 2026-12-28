@@ -63,10 +63,6 @@ Ease-out is quartic, close to `cubic-bezier(0.25, 1, 0.5, 1)`; the exit and the 
 - Under 390: the toggle and the product photo are hidden so the 16 px text fits (not drawn in Figma)
 - Figma is the source of truth: Funnel branch `LznbWiY26Yq6nsZrk2Z5iL`, section `12565:721`
 
-## To confirm
-
-- The error says "This usually resolves on a second attempt." Please confirm that a second attempt usually helps; if not, tell the designer and the text will change
-
 ## Not included
 
 - The AutoDS step is a visual copy so the transition can be seen: its buttons do nothing and its screenshots are cut from the mockup. Use the real page and original images
