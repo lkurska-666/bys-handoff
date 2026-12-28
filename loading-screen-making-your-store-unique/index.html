@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading screen animation</title>
+<meta name="claude:search" content="Prototype of the BuildYourStore loading screen, Making your store unique. The 12 second animation plays when the page opens: six setup steps appear as a stack of cards with a wave of dots behind them, then the next page arrives. Buttons switch between desktop, tablet and mobile sizes and show the error state.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#E9ECEB}
+iframe{border:0;display:block;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+#panel{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:12px;padding:6px;border-radius:12px;background:rgba(20,24,23,.92);white-space:nowrap}
+#panel div{display:flex;gap:4px}
+#panel div+div{padding-left:12px;border-left:1px solid rgba(255,255,255,.2)}
+#panel button{height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;font:500 14px/20px Poppins,-apple-system,sans-serif;cursor:pointer}
+#panel button:hover{background:rgba(255,255,255,.12)}
+#panel button[aria-pressed=true]{background:#fff;color:#000}
+#panel button:focus-visible{outline:2px solid #00AD94;outline-offset:2px}
+@media (max-width:680px){#panel{gap:6px}#panel div{gap:0}#panel div+div{padding-left:6px}#panel button{padding:0 7px}#panel span{display:none}}
+</style>
+</head>
+<body>
+<iframe title="Loading screen"></iframe>
+<div id="panel" role="group" aria-label="Preview controls, not part of the design">
+<div><button type="button" data-size="1728"><span>Desktop </span>1728</button><button type="button" data-size="1200"><span>Desktop </span>1200</button><button type="button" data-size="768"><span>Tablet </span>768</button><button type="button" data-size="390"><span>Mobile </span>390</button></div>
+<div><button type="button" data-run="ready=12">Loading</button><button type="button" data-run="fail=2">Error</button></div>
+</div>
+<script>
+var f = document.querySelector('iframe'), size = innerWidth < 600 ? 390 : 1728, run = 'ready=12';
+/* the screen is scaled down to fit, never up; the last card always stays above the buttons */
+function fit() {
+  var w = innerWidth, h = innerHeight, phone = size === 390;
+  var k = Math.min(1, w / size, (h - 64) / (phone ? 844 : 730)), H = phone ? 844 : h / k;
+  f.style.width = size + 'px'; f.style.height = H + 'px';
+  f.style.transform = 'translate(' + (w - size * k) / 2 + 'px,0) scale(' + k + ')';
+}
+/* every button plays the run from the start in a fresh frame */
+function play() {
+  document.querySelectorAll('#panel button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.size === size || b.dataset.run === run); });
+  var n = f.cloneNode(); n.src = 'screen.html#' + run; f.replaceWith(n); f = n; fit();
+}
+document.getElementById('panel').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.size) size = +b.dataset.size; else run = b.dataset.run;
+  play();
+};
+addEventListener('resize', fit); play();
+</script>
+</body>
+</html>

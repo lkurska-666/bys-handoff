@@ -1,0 +1,79 @@
+:root{--font-family-sans:"Poppins",-apple-system,"Segoe UI",sans-serif;
+  /* desktop and tablet; mobile values are in the media query at the bottom */
+  --title-top:158px;--sub-top:202px;--cards-top:270px;--cards-w:468px;--side:82px;--bg-h:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+#bg{position:fixed;left:0;top:0;width:100%;height:var(--bg-h);background-image:radial-gradient(52.78% 66.67% at 100% 9%,rgba(140,220,230,.92),rgba(140,220,230,.42) 45%,rgba(140,220,230,0) 100%),radial-gradient(38.89% 58.97% at 0% 32%,rgba(244,253,160,.95),rgba(244,253,160,.4) 48%,rgba(244,253,160,0) 100%),radial-gradient(48.61% 38.46% at 34% 0%,rgba(214,249,206,.8),rgba(214,249,206,0) 100%)}
+#root{position:relative;width:100%;height:100%;font-family:var(--font-family-sans)}
+canvas{position:absolute;left:0;top:0;display:block}
+.layer{position:absolute;inset:0;pointer-events:none}
+.bys-body-md{font-size:16px;line-height:28px;font-weight:400}
+.bys-body-md-medium{font-size:16px;line-height:28px;font-weight:500}
+
+.hd{position:absolute;left:0;top:0;width:100%;height:64px;z-index:1}
+.logo{position:absolute;left:var(--side);top:19px;width:216px;height:26.66px;display:block}
+.account{position:absolute;right:var(--side);top:16px;display:flex;align-items:center;gap:7px;font-size:14px;line-height:20px;color:#000}
+.avatar{width:32px;height:32px;border-radius:50%;background:#009A7B;display:flex;align-items:center;justify-content:center}
+.account-text{display:flex;align-items:center;gap:7px}
+
+h1{position:absolute;left:0;right:0;top:var(--title-top);margin:0 auto;text-align:center;color:#000;font-size:30px;line-height:36px;font-weight:600}
+.sub{position:absolute;left:0;right:0;top:var(--sub-top);margin:0 auto;text-align:center;color:#595959}
+/* the error text flows, so a title that wraps on a very narrow phone pushes the rest down */
+#fail{position:absolute;left:0;right:0;top:var(--title-top)}
+#fail h1,#fail .sub{position:static}
+#fail .sub{margin-top:8px}
+.retry{display:flex;justify-content:center;margin-top:32px}
+#again{height:56px;padding:0 24px;border:0;border-radius:8px;background:#FE0161;color:#fff;font:500 16px/28px var(--font-family-sans);cursor:pointer}
+#again:hover{background:#E20056}
+#again:focus-visible{outline:2px solid #00AD94;outline-offset:2px}
+
+ol{position:absolute;left:calc(50% - var(--cards-w) / 2);top:var(--cards-top);width:var(--cards-w);margin:0;padding:0;list-style:none}
+.card{position:absolute;left:0;top:0;width:100%;height:68px;box-sizing:border-box;padding:0 11px;display:flex;align-items:center;gap:16px;background:#fff;background-clip:padding-box;border:1px solid rgba(0,0,0,.1);border-radius:20px;will-change:transform}
+.done{position:absolute;inset:0;border-radius:19px;background:#F9FAFB}
+.icon{position:relative;flex:none;width:44px;height:44px;border-radius:12px;background:#009A7B}
+.icon>span{position:absolute;left:10px;top:10px;width:24px;height:24px}
+.icon svg{display:block}
+.label{position:relative;flex:1;white-space:nowrap;color:#747474}
+.label [data-p]{position:absolute;left:0;top:0;color:#000}
+.detail{position:relative;flex:none}
+.swatches{display:flex;margin-right:8px}
+.swatches i{width:22px;height:22px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#007B60}
+.swatches i+i{margin-left:-7px;background:#00AD94}.swatches i:nth-child(3){background:#00CA9C}.swatches i:nth-child(4){background:#D5EEDF}
+.toggle{width:46.5px;height:24px;margin-right:8px;border-radius:12px;background:#DFF4E8}
+.toggle i{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#00AD94}
+.banner{display:block;width:76px;height:44px;border-radius:8px;object-fit:cover}
+.tiles{display:flex;gap:6px}
+.tile{width:40px;height:40px;box-sizing:border-box;border:1px solid rgba(0,0,0,.05);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}
+.tile img{display:block;max-width:28px;max-height:28px}
+
+/* failed: the title, text and cards leave, the error title, text and "Try again" appear in the same place */
+#title,#ok,#cards,#fail{transition:opacity 240ms ease,visibility 0s}
+#fail,.failed #title,.failed #ok,.failed #cards{opacity:0;visibility:hidden;transition:opacity 240ms ease,visibility 0s 240ms}
+.failed #fail{opacity:1;visibility:visible;transition:opacity 300ms ease 160ms,visibility 0s 160ms}
+
+/* next step: a visual copy, only to show the transition */
+.next{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;visibility:hidden}
+.next h2{font-family:var(--font-family-sans)}
+.nx-back{position:absolute;left:var(--side);top:78px}
+.nx-card{position:relative;width:min(816px,100% - 32px);margin:160px auto 0;box-sizing:border-box;padding:40px 72px}
+.nx-ring{position:absolute;left:32px;top:40px}
+.nx-next{width:min(816px,100% - 32px);height:100px;margin:24px auto 80px;box-sizing:border-box;padding:0 28px}
+
+/* tablet: same sizes as desktop, compact header */
+@media (max-width:1023px){:root{--side:16px;--bg-h:780px}.account-text{display:none}}
+/* mobile */
+@media (max-width:767px){
+  /* 56 under the header (120 from the top) when all six cards fit (576px of content), less on short screens, never under 88 */
+  :root{--title-top:clamp(88px,calc(100svh - 592px),120px);--sub-top:calc(var(--title-top) + 40px);--cards-top:calc(var(--title-top) + 128px);--cards-w:calc(100% - 32px);--bg-h:515px}
+  h1{left:16px;right:16px;font-size:24px;line-height:32px;font-weight:500;text-align:left}
+  .sub{left:16px;right:16px;text-align:left}
+  #fail{left:16px;right:16px;top:120px}
+  #again{width:100%}
+  .card{gap:12px}
+  .tile.wide{display:none}
+  .toggle{width:40px;height:20.6px;margin-right:0}
+  .toggle i{width:15.5px;height:15.5px;right:2.6px;top:2.6px}
+  .nx-card{margin-top:128px;padding:24px 20px}
+  .nx-ring{position:static}
+}
+/* phones narrower than 390: 16px labels need the room, so the two longest rows lose their detail */
+@media (max-width:389px){.toggle,.tiles{display:none}.banner{width:60px}}
